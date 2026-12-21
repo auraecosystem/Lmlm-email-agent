@@ -10,6 +10,14 @@ class Settings(BaseSettings):
     lmlm_api_key: str = ""
     lmlm_model: str = "lmlm"
     email_send_mode: str = "dry_run"
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = "http://localhost:8000/oauth/google/callback"
+    microsoft_client_id: str = ""
+    microsoft_client_secret: str = ""
+    microsoft_tenant: str = "common"
+    microsoft_redirect_uri: str = "http://localhost:8000/oauth/microsoft/callback"
+    oauth_token_encryption_key: str = ""
 
 @lru_cache
 def get_settings() -> Settings:
