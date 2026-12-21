@@ -1,0 +1,59 @@
+**SQLAlchemy** is a Python SQL toolkit and Object-Relational Mapper (ORM). It lets your application communicate with relational databases using Python objects and SQL.
+
+In the LMLM Email Agent V3, SQLAlchemy handles database operations such as:
+
+- **Connected accounts:** Store Gmail and Outlook account records.
+- **Email records:** Store synchronized email metadata and processing status.
+- **Conversation memory:** Preserve conversation context.
+- **OAuth tokens:** Store encrypted authentication tokens.
+- **Follow-ups:** Track scheduled email follow-ups.
+- **Audit logs:** Record automated actions and decisions.
+
+### **How it works**
+
+```
+
+from sqlalchemy import create_engine, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
+
+DATABASE_URL = "postgresql+psycopg://user:password@localhost/lmlm"
+
+engine = create_engine(DATABASE_URL)
+
+class Base(DeclarativeBase):
+    pass
+
+class Email(Base):
+    __tablename__ = "emails"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    subject: Mapped[str] = mapped_column(String(255))
+    sender: Mapped[str] = mapped_column(String(255))
+
+Base.metadata.create_all(engine)
+
+with Session(engine) as session:
+    email = Email(
+        subject="Project update",
+        sender="user@example.com"
+    )
+    session.add(email)
+    session.commit()
+
+```
+
+iframe
+
+### **SQLAlchemy's position in LMLM Email Agent**
+
+**Gmail / Outlook APIs**
+
+**FastAPI backend**
+
+**SQLAlchemy ORM**
+
+**PostgreSQL database**
+
+**LMLM memory, analysis and automation**
+
+**My recommendation:** Keep SQLAlchemy for the V3 backend. Use Alembic for database migrations rather than relying on `Base.metadata.create_all()` as the production schema-management strategy.
