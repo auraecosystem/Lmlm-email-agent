@@ -1,13 +1,13 @@
 from pathlib import Path
 import zipfile, textwrap, shutil, subprocess, json
 
-root = Path("/mnt/data/lmlm-email-agent-v3")
+root = Path("/mnt/data/lmlm-email-agent")
 if root.exists():
     shutil.rmtree(root)
 root.mkdir(parents=True)
 
 files = {
-"README.md": """# LMLM Email Agent v3 — OAuth and mailbox integration milestone
+"README.md": """# LMLM Email Agent  — OAuth and mailbox integration milestone
 
 This release adds provider OAuth flow scaffolding and an authenticated connection-status API to the hybrid LMLM + PostgreSQL + Next.js system.
 
